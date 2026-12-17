@@ -6,13 +6,13 @@
     #include <stdlib.h>
     #include <string.h>
 
-    #define REALLOC_FACTOR 10
-    #if REALLOC_FACTOR <= 0
-        #error "REALLOC_FACTOR cannot be zero"
-    #endif
     #define GROWTH_FACTOR 2
-    #if GROWTH_FACTOR <= 0
+    #if GROWTH_FACTOR < 1
         #error "GROWTH FACTOR cannot be zero"
+    #endif
+    #define REALLOC_FACTOR 10
+    #if REALLOC_FACTOR <= GROWTH_FACTOR
+        #error "REALLOC_FACTOR must be greater than GROWTH_FACTOR"
     #endif
 
     typedef struct String {
