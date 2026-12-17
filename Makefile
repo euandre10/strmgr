@@ -10,8 +10,6 @@ LIB_DIR := libraries
 
 # Variables
 LIB_NAME = strmgr.a
-MAIN_NAME = main.c
-EXEC_NAME = program.exe
 
 # Files
 TARGET = $(LIB_DIR)/$(LIB_NAME)
@@ -20,9 +18,6 @@ OBJ = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC))
 
 # Rules
 all: $(TARGET)
-
-main: $(TARGET)
-	$(CC) $(CF) -I$(INC_DIR) $(MAIN_NAME) -L$(LIB_DIR) -l:$(LIB_NAME) -o $(EXEC_NAME)
 
 clean:
 	@rmdir /s /q $(OBJ_DIR)
@@ -34,7 +29,7 @@ fclean:
 
 # Requirements
 $(TARGET): $(OBJ) | $(LIB_DIR)
-	@ar rcs $@ $^
+	ar rcs $@ $^
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	$(CC) $(CF) -I$(INC_DIR) -c $< -o $@

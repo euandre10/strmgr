@@ -10,3 +10,6 @@ libraries/
 # Arquivos de sistema e logs
 .DS_Store
 *.log
+
+# Outros
+*.txt
