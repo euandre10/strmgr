@@ -1,0 +1,12 @@
+# Diretõrios
+node_modules/
+build/
+libraries/
+
+# Variáveis de ambiente
+.env
+.env.*
+
+# Arquivos de sistema e logs
+.DS_Store
+*.log
