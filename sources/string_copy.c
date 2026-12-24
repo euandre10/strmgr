@@ -10,13 +10,13 @@
 
 int string_copy (String *dst, const String *src) {
     if (!dst || !src) { return ERR_ARG; }
-    size_t length = src->length;
-    size_t capacity = src->capacity;
-    char *data = malloc(capacity);
+    char *data = malloc(src->capacity);
     if (!data) { return ERR_ALLOC; }
-    memcpy(data, src->data, capacity);
-    dst->length = length;
-    dst->capacity = capacity;
+    memcpy(data, src->data, src->length + 1);
+    dst->length = src->length;
+    dst->capacity = src->capacity;
+    dst->words = src->words;
     dst->data = data;
+    dst->fptr = src->fptr;
     return 0;
 }

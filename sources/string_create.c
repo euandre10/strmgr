@@ -13,11 +13,15 @@ int string_create (String *s, const char *str) {
     size_t length = strlen(str);
     if (length > (SIZE_MAX - 1) / GROWTH_FACTOR) { return ERR_OFLOW; }
     size_t capacity = (length * GROWTH_FACTOR) + 1;
+    ssize_t words = string_cwords(str);
+    if (words == ERR_ARG) { return ERR_ARG; }
     char *data = malloc(capacity);
     if (!data) { return ERR_ALLOC; }
     memcpy(data, str, capacity);
     s->data = data;
     s->length = length;
     s->capacity = capacity;
+    s->words = words;
+    s->fptr = NULL;
     return 0;
 }

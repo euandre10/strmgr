@@ -19,16 +19,16 @@ static int to_lower (char *str) {
  * @return Returns the position of the first occurrence found. Otherwise, it returns 'ERR_ARG' for invalid parameters, 'ERR_OFLOW' for data overflow, 'ERR_ALLOC' for memory failures, and 'ERR_NFOUND' if not found.
  */
 
-ssize_t string_search (const String *s, const char *str) {
-    if (!s || !str) { return ERR_ARG; }
-    size_t haystack_length = strlen(s->data), needle_length = strlen(str);
+ssize_t string_search (const char *haystack, const char *needle) {
+    if (!haystack || !needle) { return ERR_ARG; }
+    size_t haystack_length = strlen(haystack), needle_length = strlen(needle);
     if (haystack_length == SIZE_MAX || needle_length == SIZE_MAX) { return ERR_OFLOW; }
-    char *haystack = strdup(s->data), *needle = strdup(str);
-    if (!haystack || !needle) { free(haystack); free(needle); return ERR_ALLOC; }
-    to_lower(haystack); to_lower(needle);
-    char *result = strstr(haystack, needle);
-    if (!result) { free(haystack); free(needle); return ERR_NFOUND; }
-    ssize_t pos = result - haystack;
-    free(haystack); free(needle);
+    char *h = strdup(haystack), *n = strdup(needle);
+    if (!h || !n) { free(h); free(n); return ERR_ALLOC; }
+    to_lower(h); to_lower(n);
+    char *result = strstr(h, n);
+    if (!result) { free(h); free(n); return ERR_NFOUND; }
+    ssize_t pos = result - h;
+    free(h); free(n);
     return pos;
 }
