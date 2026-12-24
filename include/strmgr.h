@@ -5,29 +5,32 @@
     #include <string.h>
     #include <stdlib.h>
 
+    // Macro responsible for managing the growth of space for the 'data' buffer during allocation/reallocation.
     #define GROWTH_FACTOR 2
-    #define REALLOC_FACTOR 5
+    #if GROWTH_FACTOR < 1
+        #error "GROWTH FACTOR macro cannot be less than 1"
+    #endif
 
-    typedef struct String {
-        char *data;
-        size_t length;
-        size_t capacity;
-    } String;
+    // Macro responsible for managing the reduction of space in the 'data' buffer during allocation/reallocation.
+    #define REALLOC_FACTOR 10
+    #if REALLOC_FACTOR < GROWTH_FACTOR
+        #error "REALLOC FACTOR macro cannot be equal or lesser than GROWTH FACTOR"
+    #endif
 
-    typedef enum ErrorHandling {
-        ERR_ARG = -1,
-        ERR_OFLOW = -2,
-        ERR_ALLOC = -3,
-        ERR_NFOUND = -4
-    } Error;
+    /* STRUCTURES AND DEFINITIONS */
+    
+    // String struct that receive and stores all data and info. Changing its attributes directly is not recommended, use the GET functions instead.
+    typedef struct String { char *data; size_t length; size_t capacity; } String;
 
-    // Functions
+    // Enum struct that holds the designed values for handling error cases.
+    typedef enum ErrorHandling { ERR_ARG = -1, ERR_OFLOW = -2, ERR_ALLOC = -3, ERR_NFOUND = -4 } Error;
+
+    /* FUNCTIONS */
     int         string_create       (String *s, const char *str);
     int         string_copy         (String *dst, const String *src);
     int         string_destroy      (String *s);
     int         string_update       (String *s, const char *str);
     ssize_t     string_search       (const String *s, const char *str);
-
     char *      get_string          (const String *s);
     ssize_t     get_length          (const String *s);
     ssize_t     get_capacity        (const String *s);

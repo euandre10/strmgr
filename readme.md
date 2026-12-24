@@ -4,7 +4,9 @@
 Um pequeno gerenciador de memória para strings em C que automatiza a alocação e realocação de memória durante o runtime. O objetivo é facilitar a criação e o gerenciamento de strings em C visando maior produtividade.
 
 ### # Como funciona?
-Todas as funções interagem com uma estrutura *(struct)* **String** que armazena os dados e informações referentes a string armazenada em seu buffer *(data)*, sendo um processo semelhante a uma classe *(POO)*. Através dessas funções o usuário consegue criar, editar e remover strings de forma prática.
+Todas as funções interagem com uma estrutura *(struct)* **String** que armazena os dados e informações referentes a string armazenada em seu buffer *(data)*, sendo um processo semelhante a uma classe *(POO)*. Através dessas funções o usuário consegue criar, editar e remover strings de forma prática.  
+
+A biblioteca também conta com um ``enum`` próprio e customizado para identificação de erros que é utilizado por todas as funções.
 
 ### # Como usar?
 ``git clone https://github.com/euandre10/strmgr.git``  

@@ -1,5 +1,6 @@
 #include "strmgr.h"
 
+/* Static function helper used only/for string_search function */
 static int to_lower (char *str) {
     if (!str) { return ERR_ARG; }
     size_t length = strlen(str);
@@ -10,6 +11,13 @@ static int to_lower (char *str) {
     }
     return 0;
 }
+
+/**
+ * @brief Searches for a string/substring within the 'data' buffer in a case-insensitive manner.
+ * @param 's' Valid pointer for a String structure.
+ * @param 'str' Str/Substr to be searched for within the buffer.
+ * @return Returns the position of the first occurrence found. Otherwise, it returns 'ERR_ARG' for invalid parameters, 'ERR_OFLOW' for data overflow, 'ERR_ALLOC' for memory failures, and 'ERR_NFOUND' if not found.
+ */
 
 ssize_t string_search (const String *s, const char *str) {
     if (!s || !str) { return ERR_ARG; }
